@@ -2,46 +2,51 @@
 #include "PluginEditor.h"
 #include <algorithm>
 
-auto AeroSphereElementGraph16Processor::makeReal16x16Buses()
+namespace
 {
-    BusesProperties props;
-    for (int i = 0; i < kRealChannels; ++i)
-    {
-        props.addBus(true,
-                     "In " + juce::String(i + 1),
-                     juce::AudioChannelSet::discreteChannels(1),
-                     true);
-    }
-    for (int i = 0; i < kRealChannels; ++i)
-    {
-        props.addBus(false,
-                     "Out " + juce::String(i + 1),
-                     juce::AudioChannelSet::discreteChannels(1),
-                     true);
-    }
-    return props;
-}
+struct BusBuilder final : public juce::AudioProcessor
 {
-    juce::AudioProcessor::BusesProperties props;
-    for (int i = 0; i < AeroSphereElementGraph16Processor::kRealChannels; ++i)
+    static BusesProperties create16x16()
     {
-        props.addBus(true,
-                     "In " + juce::String(i + 1),
-                     juce::AudioChannelSet::discreteChannels(1),
-                     true);
+        BusesProperties props;
+        for (int i = 0; i < AeroSphereElementGraph16Processor::kRealChannels; ++i)
+        {
+            props.addBus(true,
+                         "In " + juce::String(i + 1),
+                         juce::AudioChannelSet::discreteChannels(1),
+                         true);
+        }
+        for (int i = 0; i < AeroSphereElementGraph16Processor::kRealChannels; ++i)
+        {
+            props.addBus(false,
+                         "Out " + juce::String(i + 1),
+                         juce::AudioChannelSet::discreteChannels(1),
+                         true);
+        }
+        return props;
     }
-    for (int i = 0; i < AeroSphereElementGraph16Processor::kRealChannels; ++i)
-    {
-        props.addBus(false,
-                     "Out " + juce::String(i + 1),
-                     juce::AudioChannelSet::discreteChannels(1),
-                     true);
-    }
-    return props;
-}
+
+    void prepareToPlay(double, int) override {}
+    void releaseResources() override {}
+    void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override {}
+    juce::AudioProcessorEditor* createEditor() override { return nullptr; }
+    bool hasEditor() const override { return false; }
+    const juce::String getName() const override { return {}; }
+    bool acceptsMidi() const override { return false; }
+    bool producesMidi() const override { return false; }
+    double getTailLengthSeconds() const override { return 0.0; }
+    int getNumPrograms() override { return 1; }
+    int getCurrentProgram() override { return 0; }
+    void setCurrentProgram(int) override {}
+    const juce::String getProgramName(int) override { return {}; }
+    void changeProgramName(int, const juce::String&) override {}
+    void getStateInformation(juce::MemoryBlock&) override {}
+    void setStateInformation(const void*, int) override {}
+};
+} // namespace
 
 AeroSphereElementGraph16Processor::AeroSphereElementGraph16Processor()
-    : AudioProcessor(makeReal16x16Buses()),
+    : AudioProcessor(BusBuilder::create16x16()),
       apvts(*this, nullptr, "AEROSPHERE_ELEMENT_GRAPH_16X16_STATE", createParameterLayout())
 {
     formatManager.addDefaultFormats();
