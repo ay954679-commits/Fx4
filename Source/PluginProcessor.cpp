@@ -2,7 +2,25 @@
 #include "PluginEditor.h"
 #include <algorithm>
 
-static juce::AudioProcessor::BusesProperties makeReal16x16Buses()
+juce::AudioProcessor::BusesProperties AeroSphereElementGraph16Processor::makeReal16x16Buses()
+{
+    BusesProperties props;
+    for (int i = 0; i < kRealChannels; ++i)
+    {
+        props.addBus(true,
+                     "In " + juce::String(i + 1),
+                     juce::AudioChannelSet::discreteChannels(1),
+                     true);
+    }
+    for (int i = 0; i < kRealChannels; ++i)
+    {
+        props.addBus(false,
+                     "Out " + juce::String(i + 1),
+                     juce::AudioChannelSet::discreteChannels(1),
+                     true);
+    }
+    return props;
+}
 {
     juce::AudioProcessor::BusesProperties props;
     for (int i = 0; i < AeroSphereElementGraph16Processor::kRealChannels; ++i)
