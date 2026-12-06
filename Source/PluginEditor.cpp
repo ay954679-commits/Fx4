@@ -147,11 +147,12 @@ void AeroSphereElementGraph16Editor::openNodeSettingsMenu(int nodeId, juce::Poin
     {
         juce::PopupMenu::Item item(AeroSphereElementGraph16Processor::layoutToName(m));
         item.setTicked(m == curMode);
-        menu.addItem(item, [this, nodeId, m]
+        item.action = [this, nodeId, m]
         {
             audioProcessor.setNodeChannelLayout(nodeId, m);
             repaint();
-        });
+        };
+        menu.addItem(item);
     }
 
     menu.addSeparator();
@@ -161,9 +162,9 @@ void AeroSphereElementGraph16Editor::openNodeSettingsMenu(int nodeId, juce::Poin
         repaint();
     });
 
-    menu.showAt(juce::Rectangle<int>(screenPos.x, screenPos.y, 2, 2));
+    menu.showMenuAsync(juce::PopupMenu::Options()
+        .withTargetScreenArea(juce::Rectangle<int>(screenPos.x, screenPos.y, 2, 2)));
 }
-
 void AeroSphereElementGraph16Editor::openVst3PathManagerDialog()
 {
     struct PathPanel final : public juce::Component
