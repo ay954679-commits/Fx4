@@ -170,6 +170,7 @@ public:
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
+    static BusesProperties makeReal16x16Buses();
     static Vec3 sphericalToCartesian(float azDeg, float elDeg) noexcept;
     static float readFractionalRing(const std::array<float, kDelayLineLen>& ring, int writeIdx, float delaySamples) noexcept;
     static float sanitize(float x) noexcept;
