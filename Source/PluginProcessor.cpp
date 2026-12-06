@@ -2,7 +2,7 @@
 #include "PluginEditor.h"
 #include <algorithm>
 
-juce::AudioProcessor::BusesProperties AeroSphereElementGraph16Processor::makeReal16x16Buses()
+auto AeroSphereElementGraph16Processor::makeReal16x16Buses()
 {
     BusesProperties props;
     for (int i = 0; i < kRealChannels; ++i)
