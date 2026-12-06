@@ -15,7 +15,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure CMake
-        cmake -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
 
       - name: Build Release
-        cmake --build build --config Release --parallel
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AeroSphereElementGraph16-Windows-x64
+          path: |
+            build/AeroSphereElementGraph16_artefacts/Release/VST3/*.vst3
+            build/AeroSphereElementGraph16_artefacts/Release/Standalone/*.exe
