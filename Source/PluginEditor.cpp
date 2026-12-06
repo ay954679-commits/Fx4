@@ -298,19 +298,23 @@ void AeroSphereElementGraph16Editor::openGraphContextMenu(juce::Point<int> scree
 
     juce::PopupMenu::Item itemAIn("Audio Inputs");
     itemAIn.setTicked(audioProcessor.audioInputsEnabled);
-    menu.addItem(itemAIn, [this] { audioProcessor.audioInputsEnabled = !audioProcessor.audioInputsEnabled; repaint(); });
+    itemAIn.action = [this] { audioProcessor.audioInputsEnabled = !audioProcessor.audioInputsEnabled; repaint(); };
+    menu.addItem(itemAIn);
 
     juce::PopupMenu::Item itemAOut("Audio Outputs");
     itemAOut.setTicked(audioProcessor.audioOutputsEnabled);
-    menu.addItem(itemAOut, [this] { audioProcessor.audioOutputsEnabled = !audioProcessor.audioOutputsEnabled; repaint(); });
+    itemAOut.action = [this] { audioProcessor.audioOutputsEnabled = !audioProcessor.audioOutputsEnabled; repaint(); };
+    menu.addItem(itemAOut);
 
     juce::PopupMenu::Item itemMIn("MIDI Input");
     itemMIn.setTicked(audioProcessor.midiInputEnabled);
-    menu.addItem(itemMIn, [this] { audioProcessor.midiInputEnabled = !audioProcessor.midiInputEnabled; repaint(); });
+    itemMIn.action = [this] { audioProcessor.midiInputEnabled = !audioProcessor.midiInputEnabled; repaint(); };
+    menu.addItem(itemMIn);
 
     juce::PopupMenu::Item itemMOut("MIDI Output");
     itemMOut.setTicked(audioProcessor.midiOutputEnabled);
-    menu.addItem(itemMOut, [this] { audioProcessor.midiOutputEnabled = !audioProcessor.midiOutputEnabled; repaint(); });
+    itemMOut.action = [this] { audioProcessor.midiOutputEnabled = !audioProcessor.midiOutputEnabled; repaint(); };
+    menu.addItem(itemMOut);
 
     menu.addSeparator();
     menu.addItem("Change orientation...", [this] { audioProcessor.gatherNodesLayout(); repaint(); });
@@ -372,14 +376,15 @@ void AeroSphereElementGraph16Editor::openGraphContextMenu(juce::Point<int> scree
             menu.addSubMenu(kv.first, kv.second);
     }
 
-    menu.showAt(juce::Rectangle<int>(screenPos.x, screenPos.y, 2, 2));
+    menu.showMenuAsync(juce::PopupMenu::Options()
+        .withTargetScreenArea(juce::Rectangle<int>(screenPos.x, screenPos.y, 2, 2)));
 }
 
 void AeroSphereElementGraph16Editor::mouseDown(const juce::MouseEvent& e)
 {
     if (e.mods.isRightButtonDown())
     {
-        openGraphContextMenu(localToScreen(e.getPosition()));
+        openGraphContextMenu(localPointToGlobal(e.getPosition()));
         return;
     }
 
@@ -401,7 +406,7 @@ void AeroSphereElementGraph16Editor::mouseDown(const juce::MouseEvent& e)
             if (getGearBtnBounds(nb).contains(e.getPosition()))
             {
                 gearTargetId = (*it)->id;
-                gearScreenPos = localToScreen(e.getPosition());
+                gearScreenPos = localPointToGlobal(e.getPosition());
                 break;
             }
             if (nb.contains(e.getPosition()))
