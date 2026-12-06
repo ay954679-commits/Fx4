@@ -184,7 +184,7 @@ void AeroSphereElementGraph16Processor::scanSystemVst3Plugins()
     {
         auto* fmt = formatManager.getFormat(i);
         if (fmt != nullptr && fmt->getName().containsIgnoreCase("VST3"))
-            knownPlugins.scanAndAddFiles(*fmt, searchPath, scannedVst3s, true);
+            fmt->scanAndAddFiles(searchPath, true, scannedVst3s);
     }
 }
 
