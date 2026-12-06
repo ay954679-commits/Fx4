@@ -202,7 +202,17 @@ void AeroSphereElementGraph16Processor::scanSystemVst3Plugins()
     {
         auto* fmt = formatManager.getFormat(i);
         if (fmt != nullptr && fmt->getName().containsIgnoreCase("VST3"))
-            fmt->scanAndAddFiles(searchPath, true, scannedVst3s);
+        {
+            juce::PluginDirectoryScanner scanner(knownPlugins, *fmt, searchPath, true, juce::File());
+            juce::String pluginBeingScanned;
+            while (scanner.scanNextFile(true, pluginBeingScanned)) {}
+        }
+    }
+
+    for (const auto& desc : knownPlugins.getTypes())
+    {
+        if (desc.pluginFormatName.containsIgnoreCase("VST3"))
+            scannedVst3s.add(new juce::PluginDescription(desc));
     }
 }
 
